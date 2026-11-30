@@ -1,4 +1,4 @@
-artifact_path: "file:///C:/Users/kal_EL/OneDrive/\u6587\u6863/DS,DA,ML,NLP,DL/ML/Network-Security/mlruns/1/models/m-05e6fb2495fa4eafbe2e1eac877330e4/artifacts"
+artifact_path: "file:///C:/Users/kal_EL/OneDrive/\u6587\u6863/DS,DA,ML,NLP,DL/ML/Network-Security/mlruns/1/models/m-660c6f084bb840f7bdb06165b1ffba17/artifacts"
 flavors:
   python_function:
     env:
@@ -15,9 +15,9 @@ flavors:
     sklearn_version: 1.8.0
     skops_trusted_types: null
 mlflow_version: 3.14.0
-model_id: m-05e6fb2495fa4eafbe2e1eac877330e4
-model_size_bytes: 13164052
-model_uuid: m-05e6fb2495fa4eafbe2e1eac877330e4
+model_id: m-660c6f084bb840f7bdb06165b1ffba17
+model_size_bytes: 12949959
+model_uuid: m-660c6f084bb840f7bdb06165b1ffba17
 prompts: null
-run_id: 3ac8a7505eb34f3e9def6e1c9cc138c1
-utc_time_created: '2026-11-28 10:53:40.488833'
+run_id: 951b50d4adb64c3bba7532a95c62e250
+utc_time_created: '2026-11-30 14:44:25.205720'

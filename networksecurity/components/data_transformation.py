@@ -84,6 +84,8 @@ class DataTransformation:
             save_object(
                 self.data_transformation_config.preprocessed_object_file_path, preprocessor_obj
             )
+            
+            save_object("final_model/preprocessor.pkl", preprocessor_obj)
 
             # Preparing artifact
             data_transformation_artifact = DataTransformationArtifact(
