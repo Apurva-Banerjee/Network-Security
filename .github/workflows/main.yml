@@ -76,11 +76,13 @@ jobs:
     name: Continuous Deployment
     needs: build-and-push-ecr-image
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    runs-on: self-hosted #app runner event listener
+    runs-on: self-hosted
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Stop existing container and clean old images
+        run: |
+          docker rm -f networksecurity || true
+          docker system prune -af
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -100,10 +102,6 @@ jobs:
         run: |
           docker pull $ECR_REGISTRY/$ECR_REPOSITORY:latest
 
-      - name: Stop and remove existing container
-        run: |
-          docker rm -f networksecurity || true
-
       - name: Run Docker container
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
@@ -118,7 +116,3 @@ jobs:
             -e AWS_REGION="${{ secrets.AWS_REGION }}" \
             -e MONGO_DB_URL="${{ secrets.MONGO_DB_URL }}" \
             $ECR_REGISTRY/$ECR_REPOSITORY:latest
-
-      - name: Clean previous images and containers
-        run: |
-          docker system prune -f
